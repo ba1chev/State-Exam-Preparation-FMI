@@ -12,8 +12,7 @@ bool breadthFirstSearch(std::unordered_map<int, std::unordered_set<int>>& graph,
     std::queue<int> q;
     std::unordered_set<int> visited;
     q.push(startNode);
-    visited.insert(startNode);
-
+    
     while (!q.empty()) {
         const int currentNode = q.front();
         q.pop();
@@ -22,10 +21,10 @@ bool breadthFirstSearch(std::unordered_map<int, std::unordered_set<int>>& graph,
             return true;
         }
 
+        visited.insert(currentNode);
         for (const int& currentChildNode: graph[currentNode]) {
             if (visited.find(currentChildNode) == visited.end()) {
                 q.push(currentChildNode);
-                visited.insert(currentChildNode);
             }
         }
     }
