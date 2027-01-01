@@ -15,7 +15,6 @@ void printMst(std::vector<Edge>& graph, const int countOfNodes) {
 }
 
 int main() {
-    // undirected connected graph with cycles
     std::vector<Edge> graph = {
         {0, 1, 4}, {0, 7, 8}, {1, 2, 8}, {1, 7, 11},
         {2, 3, 7}, {2, 5, 4}, {2, 8, 2}, {3, 4, 9},
@@ -25,7 +24,6 @@ int main() {
     std::cout << "===== connected graph =====" << std::endl;
     printMst(graph, 9);
 
-    // two components, node 5 is isolated
     std::vector<Edge> disconnected = {
         {0, 1, 3}, {1, 2, 1}, {0, 2, 2}, {3, 4, 5}
     };
