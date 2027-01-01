@@ -4,7 +4,6 @@
 
 
 int main() {
-    // directed weighted graph
     const int countOfNodes = 8;
     std::unordered_map<int, std::vector<Edge>> graph = {
         {0, {{1, 4}, {2, 1}}},
