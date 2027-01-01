@@ -15,18 +15,14 @@ void printSearchResult(const std::vector<int>& data, const int target) {
 }
 
 int main() {
-    // the data does not need to be sorted
     const std::vector<int> data = {15, -5, 3, 101, 3, 0, 42};
 
-    // existing elements: first, repeated and last
     printSearchResult(data, 15);
     printSearchResult(data, 3);
     printSearchResult(data, 42);
 
-    // missing element
     printSearchResult(data, 7);
 
-    // empty data
     const std::vector<int> emptyData = {};
     printSearchResult(emptyData, 1);
 
