@@ -4,24 +4,24 @@
 
 
 template <class T>
-class Stack {
+class ArrayStack {
 private:
     T* data = nullptr;
     size_t size = 0;
     size_t capacity = 0;
     
     void free();
-    void copyFrom(const Stack& other);
+    void copyFrom(const ArrayStack& other);
     void resize(const size_t newCapacity);
-    void moveTo(Stack&& other) noexcept;
+    void moveTo(ArrayStack&& other) noexcept;
 
 public:
-    Stack();
-    Stack(const Stack& other);
-    Stack(Stack&& other) noexcept;
-    Stack& operator = (const Stack& other);
-    Stack& operator = (Stack&& other) noexcept;
-    ~Stack();
+    ArrayStack();
+    ArrayStack(const ArrayStack& other);
+    ArrayStack(ArrayStack&& other) noexcept;
+    ArrayStack& operator = (const ArrayStack& other);
+    ArrayStack& operator = (ArrayStack&& other) noexcept;
+    ~ArrayStack();
 
     void push(const T& element);
     void push(T&& element);
@@ -36,7 +36,7 @@ public:
 };
 
 template <class T>
-void Stack<T>::free() {
+void ArrayStack<T>::free() {
     delete[] this->data;
     this->data = nullptr;
     this->size = 0;
@@ -44,7 +44,7 @@ void Stack<T>::free() {
 }
 
 template <class T>
-void Stack<T>::copyFrom(const Stack& other) {
+void ArrayStack<T>::copyFrom(const ArrayStack& other) {
     this->size = other.size;
     this->capacity = other.capacity;
     this->data = new T[this->capacity]{};
@@ -55,7 +55,7 @@ void Stack<T>::copyFrom(const Stack& other) {
 }
 
 template <class T>
-void Stack<T>::resize(const size_t newCapacity) {
+void ArrayStack<T>::resize(const size_t newCapacity) {
     if (newCapacity <= this->capacity) {
         throw std::runtime_error("New capacity must be "
             "greater than the old one");
@@ -72,7 +72,7 @@ void Stack<T>::resize(const size_t newCapacity) {
 }
 
 template <class T>
-void Stack<T>::moveTo(Stack&& other) noexcept {
+void ArrayStack<T>::moveTo(ArrayStack&& other) noexcept {
     this->data = other.data;
     this->size = other.size;
     this->capacity = other.capacity;
@@ -83,24 +83,24 @@ void Stack<T>::moveTo(Stack&& other) noexcept {
 }
 
 template <class T>
-Stack<T>::Stack() {
+ArrayStack<T>::ArrayStack() {
     this->size = 0;
     this->capacity = 8;
     this->data = new T[this->capacity]{};
 }
 
 template <class T>
-Stack<T>::Stack(const Stack& other) {
+ArrayStack<T>::ArrayStack(const ArrayStack& other) {
     this->copyFrom(other);
 }
 
 template <class T>
-Stack<T>::Stack(Stack&& other) noexcept {
+ArrayStack<T>::ArrayStack(ArrayStack&& other) noexcept {
     this->moveTo(std::move(other));
 }
 
 template <class T>
-Stack<T>& Stack<T>::operator = (const Stack& other) {
+ArrayStack<T>& ArrayStack<T>::operator = (const ArrayStack& other) {
     if (this != &other) {
         this->free();
         this->copyFrom(other);
@@ -110,7 +110,7 @@ Stack<T>& Stack<T>::operator = (const Stack& other) {
 }
 
 template <class T>
-Stack<T>& Stack<T>::operator = (Stack&& other) noexcept {
+ArrayStack<T>& ArrayStack<T>::operator = (ArrayStack&& other) noexcept {
     if (this != &other) {
         this->free();
         this->moveTo(std::move(other));
@@ -120,17 +120,17 @@ Stack<T>& Stack<T>::operator = (Stack&& other) noexcept {
 }
 
 template <class T>
-Stack<T>::~Stack() {
+ArrayStack<T>::~ArrayStack() {
     this->free();
 }
 
 template <class T>
-void Stack<T>::push(const T& element) {
+void ArrayStack<T>::push(const T& element) {
     this->push(T(element));
 }
 
 template <class T>
-void Stack<T>::push(T&& element) {
+void ArrayStack<T>::push(T&& element) {
     if (this->size == this->capacity) {
         this->resize(this->capacity == 0 ? 8 : this->capacity * 2);
     }
@@ -140,7 +140,7 @@ void Stack<T>::push(T&& element) {
 }
 
 template <class T>
-void Stack<T>::pop() {
+void ArrayStack<T>::pop() {
     if (!this->size) {
         throw std::runtime_error("The stack is empty");
     }
@@ -149,22 +149,22 @@ void Stack<T>::pop() {
 }
 
 template <class T>
-size_t Stack<T>::getSize() const {
+size_t ArrayStack<T>::getSize() const {
     return this->size;
 }
 
 template <class T>
-size_t Stack<T>::getCapacity() const {
+size_t ArrayStack<T>::getCapacity() const {
     return this->capacity;
 }
 
 template <class T>
-const T* Stack<T>::getData() const {
+const T* ArrayStack<T>::getData() const {
     return this->data;
 }
 
 template <class T>
-const T Stack<T>::top() const {
+const T ArrayStack<T>::top() const {
     if (!this->size) {
         throw std::runtime_error("The stack is empty");
     }
@@ -173,6 +173,6 @@ const T Stack<T>::top() const {
 }
 
 template <class T>
-bool Stack<T>::isEmpty() const {
+bool ArrayStack<T>::isEmpty() const {
     return this->size == 0;
 }
