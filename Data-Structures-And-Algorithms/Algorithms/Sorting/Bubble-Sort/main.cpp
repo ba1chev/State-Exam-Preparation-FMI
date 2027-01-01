@@ -12,11 +12,9 @@ void serializeData(const std::vector<T>& data, std::ostream& os) {
 int main() {
     std::vector<int32_t> vector = {1, -5, 3, 15, 0, 101, 1};
 
-    // increasing order
     bubbleSortIncreasing<int32_t>(vector);
     serializeData<int32_t>(vector, std::cout);
 
-    // decreasing order
     bubbleSortDecreasing<int32_t>(vector);
     serializeData<int32_t>(vector, std::cout);
 
