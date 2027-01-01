@@ -10,7 +10,6 @@ void printSearch(std::unordered_map<int, std::unordered_set<int>>& graph,
 }
 
 int main() {
-    // directed graph
     std::unordered_map<int, std::unordered_set<int>> graph = {
         {0, {1, 2, 3}},
         {1, {4, 5}},
@@ -32,14 +31,12 @@ int main() {
         {17, {}}
     };
 
-    // reachable
     printSearch(graph, 0, 13);
     printSearch(graph, 0, 11);
     printSearch(graph, 6, 1);
     printSearch(graph, 14, 13);
     printSearch(graph, 17, 17);
 
-    // not reachable
     printSearch(graph, 13, 0);
     printSearch(graph, 0, 14);
     printSearch(graph, 0, 17);
