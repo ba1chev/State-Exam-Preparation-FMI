@@ -1,10 +1,10 @@
-#include "stack.hpp"
+#include "array_stack.hpp"
 
 #include <string>
 
 
 template <class T>
-void printStackInfo(const std::string& label, const Stack<T>& stack) {
+void printStackInfo(const std::string& label, const ArrayStack<T>& stack) {
     std::cout << label << " -> size: " << stack.getSize()
         << ", capacity: " << stack.getCapacity()
         << ", is empty: " << stack.isEmpty();
@@ -15,7 +15,7 @@ void printStackInfo(const std::string& label, const Stack<T>& stack) {
 }
 
 template <class T>
-void printAndEmptyStack(const std::string& label, Stack<T>& stack) {
+void printAndEmptyStack(const std::string& label, ArrayStack<T>& stack) {
     std::cout << label << " -> ";
     while (!stack.isEmpty()) {
         std::cout << stack.top() << " ";
@@ -27,7 +27,7 @@ void printAndEmptyStack(const std::string& label, Stack<T>& stack) {
 int main() {
     std::cout << std::boolalpha;
 
-    Stack<int> stack;
+    ArrayStack<int> stack;
     printStackInfo("new stack", stack);
 
     for (int i = 0; i < 10; i++) {
@@ -38,12 +38,12 @@ int main() {
     stack.pop();
     printStackInfo("after pop", stack);
 
-    Stack<int> copiedStack(stack);
+    ArrayStack<int> copiedStack(stack);
     copiedStack.push(100);
     printStackInfo("copied stack after push", copiedStack);
     printStackInfo("original stack", stack);
 
-    Stack<int> movedStack(std::move(copiedStack));
+    ArrayStack<int> movedStack(std::move(copiedStack));
     printStackInfo("moved stack", movedStack);
     printStackInfo("source after move", copiedStack);
 
@@ -59,7 +59,7 @@ int main() {
         std::cout << "pop from empty stack -> " << error.what() << std::endl;
     }
 
-    Stack<std::string> words;
+    ArrayStack<std::string> words;
     words.push("first");
     words.push("second");
     words.push("third");
